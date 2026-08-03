@@ -5,10 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   body {
-    background-color: 
-#F4EFEA;
-    color: 
-#1A293C;
+    background-color: #F4EFEA;
+    color: #1A293C;
     margin: 0;
     font-family: 'Montserrat', sans-serif;
     display: flex;
@@ -42,8 +40,7 @@
     letter-spacing: 5px;
     text-transform: uppercase;
     margin-bottom: 80px;
-    color: 
-#1A293C;
+    color: #1A293C;
   }
   h1 {
     font-family: 'Playfair Display', serif;
@@ -51,16 +48,14 @@
     font-size: 10vw;
     line-height: 1.15;
     margin: 0 0 30px 0;
-    color: 
-#1A293C;
+    color: #1A293C;
   }
   @media (min-width: 768px) {
     h1 { font-size: 85px; }
   }
   .successword {
     font-style: italic;
-    color: 
-#8C7A6B;
+    color: #8C7A6B;
   }
   .bottomsection {
     display: flex;
@@ -68,16 +63,23 @@
     gap: 40px;
     align-items: center;
     margin-top: 20px;
-    border-top: 1px solid 
-#E5E0D8;
+    border-top: 1px solid #E5E0D8;
     padding-top: 40px;
   }
   .message {
     flex: 1 1 300px;
     font-size: 16px;
     line-height: 1.8;
-    color: 
-#5A6069;
+    color: #5A6069;
+  }
+  .detailsbox {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #E5E0D8;
+    border-radius: 8px;
+    color: #1A293C;
+    font-weight: 600;
+    display: none;
   }
   .actionarea {
     flex: 1 1 300px;
@@ -88,14 +90,11 @@
     .actionarea { justify-content: flex-start; }
   }
   .btn {
-    background: linear-gradient(to right, 
-#1A293C 50%, transparent 50%);
+    background: linear-gradient(to right, #1A293C 50%, transparent 50%);
     background-size: 200% 100%;
     background-position: right bottom;
-    border: 1px solid 
-#1A293C;
-    color: 
-#1A293C;
+    border: 1px solid #1A293C;
+    color: #1A293C;
     padding: 18px 35px;
     font-size: 12px;
     font-weight: 600;
@@ -109,8 +108,7 @@
   }
   .btn:hover {
     background-position: left bottom;
-    color: 
-#FFFFFF;
+    color: #FFFFFF;
   }
   a { text-decoration: none; }
 </style>
@@ -127,6 +125,12 @@
     <div class="bottomsection">
       <div class="message">
         We received your report. Thank you for keeping the property in top shape.
+        
+        <div id="dynamicDetails" class="detailsbox">
+          Name: <span id="cleanerName"></span><br>
+          Property: <span id="propName"></span><br>
+          Date: <span id="subDate"></span>
+        </div>
       </div>
 
       <div class="actionarea">
@@ -138,5 +142,26 @@
       </div>
     </div>
   </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const propertyInfo = params.get('property');
+    const dateInfo = params.get('date');
+    const nameInfo = params.get('name');
+
+    if (propertyInfo || dateInfo || nameInfo) {
+      document.getElementById('dynamicDetails').style.display = 'block';
+      
+      if (nameInfo) {
+        document.getElementById('cleanerName').textContent = nameInfo;
+      }
+      if (propertyInfo) {
+        document.getElementById('propName').textContent = propertyInfo;
+      }
+      if (dateInfo) {
+        document.getElementById('subDate').textContent = dateInfo;
+      }
+    }
+  </script>
 </body>
 </html>
