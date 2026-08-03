@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   body {
-    background: linear-gradient(135deg, #F9F7F5 0%, #EAE3D9 100%);
+    background-color: #F4EFEA;
     color: #1A293C;
     margin: 0;
     font-family: 'Montserrat', sans-serif;
@@ -15,164 +15,157 @@
     min-height: 100vh;
   }
   .fadein {
-    animation: fadeUp 1s ease forwards;
+    animation: fadeUp 1.2s ease forwards;
     opacity: 0;
     transform: translateY(20px);
   }
   @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   .container {
-    width: 90%;
-    max-width: 800px;
+    width: 85%;
+    max-width: 1000px;
     margin: auto;
-    padding: 50px 0;
+    padding: 40px 0;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  .topbar {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .logo {
-    font-size: 42px;
-    color: #C5A059;
-    margin-bottom: 15px;
-  }
   .brand {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 5px;
     text-transform: uppercase;
+    margin-bottom: 80px;
     color: #1A293C;
   }
   h1 {
     font-family: 'Playfair Display', serif;
     font-weight: 500;
-    font-size: 12vw;
-    line-height: 1.1;
-    margin: 0 0 20px 0;
+    font-size: 10vw;
+    line-height: 1.15;
+    margin: 0 0 30px 0;
     color: #1A293C;
-    text-align: center;
   }
   @media (min-width: 768px) {
-    h1 { font-size: 70px; }
+    h1 { font-size: 85px; }
   }
   .successword {
     font-style: italic;
-    color: #C5A059;
+    color: #8C7A6B;
   }
-  .contentbox {
-    background: #FFFFFF;
-    border-radius: 16px;
-    padding: 40px 30px;
-    box-shadow: 0 10px 30px rgba(26, 41, 60, 0.08);
-    margin-top: 10px;
+  .bottomsection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    margin-top: 20px;
+    border-top: 1px solid #E5E0D8;
+    padding-top: 40px;
   }
   .message {
-    font-size: 18px;
-    line-height: 1.6;
+    flex: 1 1 300px;
+    font-size: 16px;
+    line-height: 1.8;
     color: #5A6069;
-    text-align: center;
-    margin-bottom: 30px;
   }
   .detailsbox {
-    border: 2px solid #1A293C;
-    border-radius: 12px;
-    padding: 25px;
-    background-color: #FAFAFA;
+    margin-top: 25px;
+    padding: 20px 0;
+    background-color: transparent;
+    border-top: 1px solid #1A293C;
+    border-bottom: 1px solid #1A293C;
     display: none;
-    margin: 0 auto 30px auto;
-    max-width: 450px;
   }
   .detailitem {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
     font-size: 16px;
+    color: #1A293C;
   }
   .detailitem:last-child {
     margin-bottom: 0;
   }
-  .dicon {
-    font-size: 22px;
-    margin-right: 15px;
-    min-width: 30px;
-    text-align: center;
-  }
   .dlabel {
-    font-weight: 400;
-    color: #8C7A6B;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
     margin-right: 10px;
+    color: #8C7A6B;
   }
   .dvalue {
-    font-weight: 700;
-    color: #1A293C;
+    font-weight: 600;
   }
   .actionarea {
-    text-align: center;
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  @media (max-width: 768px) {
+    .actionarea { justify-content: flex-start; }
   }
   .btn {
-    background-color: #1A293C;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 8px;
-    padding: 20px 40px;
-    font-size: 14px;
+    background: linear-gradient(to right, #1A293C 50%, transparent 50%);
+    background-size: 200% 100%;
+    background-position: right bottom;
+    border: 1px solid #1A293C;
+    color: #1A293C;
+    padding: 18px 35px;
+    font-size: 12px;
     font-weight: 600;
     font-family: 'Montserrat', sans-serif;
     letter-spacing: 2px;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    text-transform: uppercase;
+    transition: all 0.5s ease;
+    text-decoration: none;
     display: inline-block;
-    width: 100%;
-    max-width: 350px;
+    text-transform: uppercase;
   }
   .btn:hover {
-    background-color: #C5A059;
-    transform: translateY(-2px);
+    background-position: left bottom;
+    color: #FFFFFF;
   }
   a { text-decoration: none; }
 </style>
 </head>
 <body>
   <div class="container fadein">
-    <div class="topbar">
-      <div class="logo">&#x269C;</div>
-      <div class="brand">BNB Louisville</div>
+    <div class="brand">
+      BNB Louisville
     </div>
-    
-    <h1>Report<br>Submitted<br><span class="successword">Successfully.</span></h1>
+    <h1>
+      Report<br>Submitted<br><span class="successword">Successfully.</span>
+    </h1>
 
-    <div class="contentbox">
+    <div class="bottomsection">
       <div class="message">
         We received your report. Thank you for keeping the property in top shape.
-      </div>
-
-      <div id="dynamicDetails" class="detailsbox">
-        <div class="detailitem">
-          <span class="dicon">&#128100;</span>
-          <span class="dlabel">Name:</span>
-          <span class="dvalue" id="cleanerName"></span>
-        </div>
-        <div class="detailitem">
-          <span class="dicon">&#127968;</span>
-          <span class="dlabel">Property:</span>
-          <span class="dvalue" id="propName"></span>
-        </div>
-        <div class="detailitem">
-          <span class="dicon">&#128197;</span>
-          <span class="dlabel">Date:</span>
-          <span class="dvalue" id="subDate"></span>
+        
+        <div id="dynamicDetails" class="detailsbox">
+          <div class="detailitem">
+            <span class="dlabel">Name:</span>
+            <span class="dvalue" id="cleanerName"></span>
+          </div>
+          <div class="detailitem">
+            <span class="dlabel">Property:</span>
+            <span class="dvalue" id="propName"></span>
+          </div>
+          <div class="detailitem">
+            <span class="dlabel">Date:</span>
+            <span class="dvalue" id="subDate"></span>
+          </div>
         </div>
       </div>
 
       <div class="actionarea">
         <a href="https://tally.so/r/aQYBYZ">
-          <button class="btn">Submit Another Report &rarr;</button>
+          <button class="btn">
+            SUBMIT ANOTHER REPORT &rarr;
+          </button>
         </a>
       </div>
     </div>
