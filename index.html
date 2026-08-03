@@ -3,126 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<title>BNB Louisville Report Submitted</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --navy: #133C72;
+    --gold: #c49e4a;
+    --gold-soft: #e5d5b5;
+    --cream: #faf7f0;
+    --darktext: #1c2536;
+    --border-soft: rgba(196, 158, 74, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background-color: #F4EFEA;
-    color: #1A293C;
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
-    display: flex;
-    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    /* Subtle background texture for hospitality and power */
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNjNGFlNGEiIGZpbGwtb3BhY2l0eT0iMC4wMiI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIwVjIwek0wIDIwaDIwdjIwSDBWMjB6bTIwLTBoMjBWMGgyMHYyMHpNMCAwaDIwdjIwSDBWMHoiLz48L2c+PC9nPjwvc3ZnPg==');
     min-height: 100vh;
-  }
-  .fadein {
-    animation: fadeUp 1.2s ease forwards;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  @keyframes fadeUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .container {
-    width: 85%;
-    max-width: 1000px;
-    margin: auto;
-    padding: 40px 0;
-    flex-grow: 1;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    max-width: 480px;
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--gold-soft);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: var(--navy);
+    /* Confident layering fix: increased bottom padding */
+    padding: 40px 20px 55px; 
+    text-align: center;
   }
   .brand {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    color: #fff;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 80px;
-    color: #1A293C;
   }
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 500;
-    font-size: 10vw;
-    line-height: 1.15;
-    margin: 0 0 30px 0;
-    color: #1A293C;
-  }
-  @media (min-width: 768px) {
-    h1 { font-size: 85px; }
-  }
-  .successword {
+  .tag {
+    font-family: 'Inter', sans-serif;
+    color: var(--gold);
     font-style: italic;
-    color: #8C7A6B;
+    font-size: 15px;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
   }
-  .bottomsection {
+  .checkmark {
+    width: 70px;
+    height: 70px;
+    margin: -35px auto 0;
+    background: var(--gold-soft);
+    border-radius: 50%;
     display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
     align-items: center;
-    margin-top: 20px;
-    border-top: 1px solid #E5E0D8;
-    padding-top: 40px;
+    justify-content: center;
+    border: 5px solid #fff;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   }
-  .message {
-    flex: 1 1 300px;
+  /* Refined, powerful checkmark svg */
+  .checkmark svg {
+    width: 38px;
+    height: 38px;
+    stroke: var(--navy);
+    stroke-width: 4;
+  }
+  .body {
+    padding: 40px 30px 35px;
+    text-align: center;
+  }
+  .body h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .sub {
+    font-family: 'Inter', sans-serif;
+    color: #6b7280;
     font-size: 16px;
-    line-height: 1.8;
-    color: #5A6069;
+    font-style: italic;
+    margin-bottom: 30px;
+    line-height: 1.5;
   }
-  .detailsbox {
-    margin-top: 35px;
-    padding: 25px 30px;
-    background-color: rgba(255, 255, 255, 0.3);
-    border: 1px solid rgba(26, 41, 60, 0.08);
+  .detailbox {
+    background: var(--cream);
+    border: 1px solid var(--border-soft);
     border-radius: 12px;
-    display: none;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: left;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
   }
-  .detailitem {
+  .detailrow {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid rgba(26, 41, 60, 0.06);
-    font-size: 15px;
-    color: #1A293C;
   }
-  .detailitem:first-child {
-    padding-top: 0;
+  .detailrow + .detailrow {
+    border-top: 1px solid var(--border-soft);
   }
-  .detailitem:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-  .dlabel {
-    font-weight: 600;
+  .detaillabel {
+    display: flex;
+    align-items: center;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #8C7A6B;
   }
-  .dvalue {
+  /* Refined, small icons for details section */
+  .detailicon {
+    width: 18px;
+    height: 18px;
+    fill: var(--gold);
+    margin-right: 12px;
+  }
+  .detailvalue {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--darktext);
+    font-size: 16px;
     font-weight: 600;
     text-align: right;
+    max-width: 65%;
+  }
+  .footernote {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #9a8f7a;
+    margin-bottom: 25px;
   }
   .actionarea {
-    flex: 1 1 300px;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    margin-top: 10px;
   }
-  @media (max-width: 768px) {
-    .actionarea { justify-content: flex-start; }
-  }
+  /* KEEP DESIGN - ORIGINAL BUTTON (UNCHANGED) */
   .btn {
-    background: linear-gradient(to right, #1A293C 50%, transparent 50%);
+    background: linear-gradient(to right, var(--navy) 50%, transparent 50%);
     background-size: 200% 100%;
     background-position: right bottom;
-    border: 1px solid #1A293C;
-    color: #1A293C;
+    border: 1px solid var(--navy);
+    color: var(--navy);
     padding: 18px 35px;
     font-size: 12px;
     font-weight: 600;
@@ -133,72 +168,90 @@
     text-decoration: none;
     display: inline-block;
     text-transform: uppercase;
+    border-radius: 4px; /* professional refinement */
   }
   .btn:hover {
     background-position: left bottom;
     color: #FFFFFF;
   }
   a { text-decoration: none; }
+  /* Responsive details for all small devices */
+  @media (max-width: 480px) {
+    .detailrow {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .detaillabel {
+      width: 100%;
+    }
+    .detailicon {
+      margin-right: 8px;
+    }
+    .detailvalue {
+      text-align: left;
+      width: 100%;
+      max-width: 100%;
+      padding-left: 30px; 
+    }
+  }
 </style>
 </head>
 <body>
-  <div class="container fadein">
-    <div class="brand">
-      BNB Louisville
+  <div class="card">
+    <div class="header">
+      <div class="brand">BNB LOUISVILLE</div>
+      <div class="tag">Property Operations</div>
     </div>
-    <h1>
-      Report<br>Submitted<br><span class="successword">Successfully.</span>
-    </h1>
-
-    <div class="bottomsection">
-      <div class="message">
-        We received your report. Thank you for keeping the property in top shape.
-        
-        <div id="dynamicDetails" class="detailsbox">
-          <div class="detailitem">
-            <span class="dlabel">Name:</span>
-            <span class="dvalue" id="cleanerName"></span>
-          </div>
-          <div class="detailitem">
-            <span class="dlabel">Property:</span>
-            <span class="dvalue" id="propName"></span>
-          </div>
-          <div class="detailitem">
-            <span class="dlabel">Date:</span>
-            <span class="dvalue" id="subDate"></span>
-          </div>
+    <div class="checkmark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#133C72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <div class="body">
+      <h1>Report Submitted Successfully</h1>
+      <p class="sub">We received your report. Thank you for keeping the property in top shape.</p>
+      <div class="detailbox">
+        <div class="detailrow">
+          <span class="detaillabel">
+            <svg class="detailicon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span>NAME</span>
+          </span>
+          <span class="detailvalue" id="namevalue">Not provided</span>
+        </div>
+        <div class="detailrow">
+          <span class="detaillabel">
+            <svg class="detailicon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>PROPERTY</span>
+          </span>
+          <span class="detailvalue" id="propertyvalue">Not provided</span>
+        </div>
+        <div class="detailrow">
+          <span class="detaillabel">
+            <svg class="detailicon" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 1.99 2H19c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+            <span>DATE</span>
+          </span>
+          <span class="detailvalue" id="datevalue">Not provided</span>
         </div>
       </div>
-
       <div class="actionarea">
         <a href="https://tally.so/r/aQYBYZ">
-          <button class="btn">
-            SUBMIT ANOTHER REPORT &rarr;
-          </button>
+          <button class="btn">Submit Another Report →</button>
         </a>
       </div>
     </div>
   </div>
-
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const propertyInfo = params.get('property');
-    const dateInfo = params.get('date');
-    const nameInfo = params.get('name');
-
-    if (propertyInfo || dateInfo || nameInfo) {
-      document.getElementById('dynamicDetails').style.display = 'block';
-      
-      if (nameInfo) {
-        document.getElementById('cleanerName').textContent = nameInfo;
-      }
-      if (propertyInfo) {
-        document.getElementById('propName').textContent = propertyInfo;
-      }
-      if (dateInfo) {
-        document.getElementById('subDate').textContent = dateInfo;
-      }
+    function getParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
     }
+    const cleanerName = getParam('name');
+    const property = getParam('property');
+    const date = getParam('date');
+    document.getElementById('namevalue').textContent = cleanerName ? decodeURIComponent(cleanerName) : 'Not provided';
+    document.getElementById('propertyvalue').textContent = property ? decodeURIComponent(property) : 'Not provided';
+    document.getElementById('datevalue').textContent = date ? decodeURIComponent(date) : 'Not provided';
   </script>
 </body>
 </html>
